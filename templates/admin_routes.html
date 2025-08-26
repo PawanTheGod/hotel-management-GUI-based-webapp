@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔗 Routes Listing - Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+        
+        .routes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .app-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .app-title {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            text-align: center;
+        }
+        
+        .category-section {
+            margin-bottom: 30px;
+        }
+        
+        .category-title {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .route-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .route-path {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .route-method {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .method-get { background: #27ae60; color: white; }
+        .method-post { background: #f39c12; color: white; }
+        .method-put { background: #3498db; color: white; }
+        .method-delete { background: #e74c3c; color: white; }
+        .method-get-post { background: linear-gradient(45deg, #27ae60, #f39c12); color: white; }
+        
+        .route-description {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .port-badge {
+            background: #9b59b6;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        
+        .copy-btn {
+            background: #34495e;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: #2c3e50;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .routes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔗 Routes Listing</h1>
+            <p>Complete overview of all available routes in your Food Ordering System</p>
+            
+                         <div class="stats-bar">
+                 <div class="stat-item">
+                     <div class="stat-number">{{ admin_total }}</div>
+                     <div class="stat-label">Admin Routes</div>
+                 </div>
+                 <div class="stat-item">
+                     <div class="stat-number">{{ main_total }}</div>
+                     <div class="stat-label">Main App Routes</div>
+                 </div>
+                 <div class="stat-item">
+                     <div class="stat-number">{{ total_routes }}</div>
+                     <div class="stat-label">Total Routes</div>
+                 </div>
+             </div>
+            
+            <div class="nav-links">
+                <a href="/" class="nav-btn">📊 Dashboard</a>
+                <a href="/users" class="nav-btn">👥 Users</a>
+                <a href="/orders" class="nav-btn">📦 Orders</a>
+                <a href="/products" class="nav-btn">🛍️ Products</a>
+                <a href="/routes" class="nav-btn">🔗 Routes</a>
+            </div>
+        </div>
+        
+        <div class="routes-grid">
+            <!-- Admin Panel Routes -->
+            <div class="app-section">
+                <h2 class="app-title">🛠️ Admin Panel <span class="port-badge">Port 5001</span></h2>
+                
+                {% for category in admin_routes %}
+                <div class="category-section">
+                    <h3 class="category-title">{{ category.category }}</h3>
+                    {% for route in category.routes %}
+                    <div class="route-item">
+                        <div class="route-path">{{ route.path }}</div>
+                        <span class="route-method method-{{ route.method.lower() }}">{{ route.method }}</span>
+                        <button class="copy-btn" onclick="copyToClipboard('http://localhost:5001{{ route.path }}')">📋 Copy URL</button>
+                        <div class="route-description">{{ route.description }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Main App Routes -->
+            <div class="app-section">
+                <h2 class="app-title">📱 Main Application <span class="port-badge">Port 5000</span></h2>
+                
+                {% for category in main_app_routes %}
+                <div class="category-section">
+                    <h3 class="category-title">{{ category.category }}</h3>
+                    {% for route in category.routes %}
+                    <div class="route-item">
+                        <div class="route-path">{{ route.path }}</div>
+                        <span class="route-method method-{{ route.method.lower().replace('/', '-') }}">{{ route.method }}</span>
+                        <button class="copy-btn" onclick="copyToClipboard('http://localhost:5000{{ route.path }}')">📋 Copy URL</button>
+                        <div class="route-description">{{ route.description }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                // Show a brief notification
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                btn.style.background = '#27ae60';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#34495e';
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+        
+        // Add click to copy functionality for route paths
+        document.querySelectorAll('.route-path').forEach(path => {
+            path.style.cursor = 'pointer';
+            path.title = 'Click to copy path';
+            path.addEventListener('click', function() {
+                copyToClipboard(this.textContent);
+            });
+        });
+    </script>
+</body>
+</html>
